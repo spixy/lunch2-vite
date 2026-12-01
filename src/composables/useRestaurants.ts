@@ -84,11 +84,7 @@ export function useRestaurants() {
   };
 
   store.subscribe((mutation) => {
-    if (
-      mutation.type === "toggleFilipMode" ||
-      mutation.type === "toggleRetardMode" ||
-      mutation.type === "toggleAlesMode"
-    ) {
+    if (mutation.type === "toggleFilipMode" || mutation.type === "toggleRetardMode") {
       getRestaurantsForDay(selectedDay.value);
     }
   });

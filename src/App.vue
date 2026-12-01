@@ -1,5 +1,6 @@
 <template>
   <RetardBackground />
+  <SnowOverlay />
   <AwpOverlay />
   <AppTitle />
   <div class="p-4">
@@ -32,6 +33,7 @@ import { key } from "./store";
 import Draggable from "vuedraggable";
 import MenuCard from "./components/MenuCard.vue";
 import RetardBackground from "./components/RetardBackground.vue";
+import SnowOverlay from "./components/SnowOverlay.vue";
 import AwpOverlay from "./components/AwpOverlay.vue";
 import AppTitle from "./components/AppTitle.vue";
 import ControlsBar from "./components/ControlsBar.vue";
