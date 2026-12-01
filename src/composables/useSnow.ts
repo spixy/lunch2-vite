@@ -11,11 +11,34 @@ export type SnowStatus = {
 
 const REFRESH_INTERVAL_MS = 10 * 60 * 1000;
 
+// Dev only: ?snow=4 forces 4 cm of snowfall without calling the API.
+const snowOverride = (): SnowStatus | null => {
+  if (!import.meta.env.DEV) {
+    return null;
+  }
+  const value = new URLSearchParams(globalThis.location.search).get("snow");
+  if (value === null) {
+    return null;
+  }
+  const snowfall = Number.parseFloat(value);
+  return {
+    snowing: true,
+    snowfall_cm: Number.isNaN(snowfall) ? 1 : snowfall,
+    temperature: -2.5,
+    updated: new Date().toISOString(),
+  };
+};
+
 export function useSnow() {
   const snow = ref<SnowStatus | null>(null);
   let timer: ReturnType<typeof setInterval> | undefined;
 
   const fetchSnow = async () => {
+    const override = snowOverride();
+    if (override !== null) {
+      snow.value = override;
+      return;
+    }
     try {
       const response = await fetch(`${baseUrl}/snow`);
       if (!response.ok) {
@@ -34,7 +57,7 @@ export function useSnow() {
     }
   };
 
-  const isSnowing = computed(() => snow.value !== null && (snow.value.snowing || snow.value.snowfall_cm > 1));
+  const isSnowing = computed(() => snow.value?.snowing === true);
 
   // 0 cm -> light flurry, 10 cm and more -> blizzard
   const intensity = computed(() => {
